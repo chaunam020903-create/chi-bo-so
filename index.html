@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Bộ Số - Chuyển đổi số Đảng bộ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .bg-chibo { background-color: #B71C1C; }
+        .text-chibo { color: #B71C1C; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <nav class="bg-chibo text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold italic">CHI BỘ SỐ</h1>
+            <div id="nav-tabs" class="flex space-x-4 text-sm font-medium overflow-x-auto">
+                <button onclick="showTab('home')" class="hover:bg-red-700 px-3 py-2 rounded">Cổng thông tin</button>
+                <button onclick="showTab('members')" class="hover:bg-red-700 px-3 py-2 rounded">Đảng viên</button>
+                <button onclick="showTab('meeting')" class="hover:bg-red-700 px-3 py-2 rounded">Sinh hoạt</button>
+                <button onclick="showTab('ai')" class="hover:bg-red-700 px-3 py-2 rounded">Học tập & AI</button>
+                <button onclick="showTab('evaluate')" class="hover:bg-red-700 px-3 py-2 rounded">Đánh giá</button>
+                <button onclick="showTab('feedback')" class="hover:bg-red-700 px-3 py-2 rounded">Góp ý</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-6">
+        <!-- 1. Cổng thông tin -->
+        <div id="home" class="tab-content active">
+            <div class="bg-blue-900 text-white p-8 rounded-xl mb-6">
+                <h2 class="text-3xl font-bold">Chào mừng đến với Chi bộ số</h2>
+                <p>Nền tảng quản lý và sinh hoạt Đảng hiện đại</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 shadow rounded-lg border-l-4 border-red-800">
+                    <h3 class="font-bold text-lg mb-4">Thông báo khẩn</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Họp chi bộ tháng 10 vào ngày 25/10</li>
+                        <li>Triển khai học tập nghị quyết TW 8</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Quản lý Đảng viên -->
+        <div id="members" class="tab-content">
+            <div class="bg-white p-6 rounded shadow overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100"><tr><th class="p-3">Họ tên</th><th class="p-3">Chức vụ</th><th class="p-3">Đảng phí</th><th class="p-3">VietQR</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3">Nguyễn Văn A</td>
+                            <td class="p-3">Bí thư</td>
+                            <td class="p-3 text-green-600">Đã đóng</td>
+                            <td class="p-3"><button class="bg-blue-800 text-white px-2 py-1 rounded text-xs">Quét QR</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. Sinh hoạt & Thư ký AI -->
+        <div id="meeting" class="tab-content grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="font-bold mb-4">Dự thảo tài liệu</h3>
+                <textarea class="w-full h-32 border p-2" placeholder="Nội dung dự thảo..."></textarea>
+                <button class="bg-red-800 text-white mt-2 px-4 py-2 rounded" onclick="openVote()">Mở biểu quyết</button>
+                <div class="mt-4"><canvas id="voteChart"></canvas></div>
+            </div>
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="font-bold mb-4">Thư ký nhanh AI</h3>
+                <button class="bg-blue-600 text-white px-4 py-2 rounded mb-2" onclick="alert('Đang ghi âm...')">🎤 Bắt đầu ghi âm</button>
+                <textarea class="w-full h-32 border p-2 bg-gray-50" placeholder="Kết quả rã băng..."></textarea>
+            </div>
+        </div>
+
+        <!-- 4. Học tập & Hỏi đáp AI -->
+        <div id="ai" class="tab-content grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="font-bold mb-4">Trợ lý AI</h3>
+                <div class="h-40 border p-2 mb-2 overflow-y-auto">AI: Chào đồng chí, tôi có thể giúp gì?</div>
+                <input class="w-full border p-2" placeholder="Nhập câu hỏi...">
+            </div>
+            <div class="bg-white p-6 rounded shadow">
+                <h3 class="font-bold mb-4">Trắc nghiệm nhanh</h3>
+                <p>Nghị quyết Đại hội Đảng lần thứ XIII nhấn mạnh điều gì?</p>
+                <button class="block w-full text-left p-2 border my-2 hover:bg-gray-100">A. Phát triển kinh tế</button>
+                <button class="block w-full text-left p-2 border my-2 hover:bg-gray-100">B. Khát vọng phát triển đất nước</button>
+            </div>
+        </div>
+
+        <!-- 5. Đánh giá chất lượng -->
+        <div id="evaluate" class="tab-content">
+            <div class="bg-white p-6 rounded shadow max-w-lg mx-auto">
+                <h3 class="font-bold text-xl mb-4">Bản kiểm điểm Đảng viên</h3>
+                <textarea class="w-full h-40 border p-2 mb-4" placeholder="Nhận xét ưu điểm, khuyết điểm..."></textarea>
+                <button class="w-full bg-red-800 text-white py-2 rounded">Nộp bản kiểm điểm</button>
+            </div>
+        </div>
+
+        <!-- 6. Hòm thư góp ý -->
+        <div id="feedback" class="tab-content">
+            <div class="bg-white p-6 rounded shadow max-w-lg mx-auto">
+                <h3 class="font-bold text-xl mb-4">Góp ý</h3>
+                <textarea class="w-full h-32 border p-2 mb-4" placeholder="Nội dung góp ý..."></textarea>
+                <label class="flex items-center space-x-2">
+                    <input type="checkbox" class="form-checkbox"> <span>Gửi ẩn danh</span>
+                </label>
+                <button class="w-full bg-blue-900 text-white py-2 mt-4 rounded">Gửi</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function openVote() {
+            const ctx = document.getElementById('voteChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Đồng ý', 'Không đồng ý', 'Ý kiến khác'],
+                    datasets: [{ data: [85, 5, 10], backgroundColor: ['#1E3A8A', '#B71C1C', '#E5E7EB'] }]
+                }
+            });
+        }
+    </script>
+</body>
+</html>
